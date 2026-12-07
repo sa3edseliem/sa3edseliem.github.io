@@ -397,6 +397,64 @@
     });
   }
 
+  /* certifications panel, opened from the hero stat */
+  const certsBtn = $('#certs-open');
+  const certsLb = $('#certs-lb');
+  const certView = $('#cert-view');
+  if (certsBtn && certsLb) {
+    const certImg = $('#cert-view-img');
+    const certCap = $('#cert-view-cap');
+    const openCerts = () => {
+      certsLb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        certsLb.classList.add('is-open');
+        const b = certsLb.querySelector('.lightbox-close');
+        if (b) b.focus();
+      });
+    };
+    const closeCerts = () => {
+      certsLb.classList.remove('is-open');
+      document.body.style.overflow = '';
+      window.setTimeout(() => { certsLb.hidden = true; }, 320);
+      certsBtn.focus();
+    };
+    const closeView = () => {
+      if (!certView) return;
+      certView.classList.remove('is-open');
+      window.setTimeout(() => { certView.hidden = true; }, 300);
+    };
+    const openView = (item) => {
+      if (!certView || !certImg) return;
+      certImg.src = item.dataset.full || '';
+      const thumb = item.querySelector('img');
+      certImg.alt = thumb ? thumb.alt : 'Certificate';
+      if (certCap) certCap.textContent = item.dataset.caption || '';
+      certView.hidden = false;
+      requestAnimationFrame(() => {
+        certView.classList.add('is-open');
+        const b = certView.querySelector('.lightbox-close');
+        if (b) b.focus();
+      });
+    };
+    certsBtn.addEventListener('click', openCerts);
+    certsBtn.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openCerts(); }
+    });
+    certsLb.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', closeCerts));
+    certsLb.querySelectorAll('.cert-item').forEach((item) => {
+      item.addEventListener('click', () => openView(item));
+    });
+    if (certView) {
+      certView.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', closeView));
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Escape') return;
+        if (!certView.hidden) { closeView(); return; }
+        if (!certsLb.hidden) closeCerts();
+      });
+    }
+  }
+
   /* copy email */
   const copyBtn = $('#copy');
   if (copyBtn) {

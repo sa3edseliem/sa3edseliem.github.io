@@ -584,7 +584,7 @@ main, .foot { position: relative; z-index: 1; }
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
     transition: transform 0.35s var(--ease), border-color 0.35s ease, background 0.35s ease;
 }
-.skill:hover { transform: translateY(-3px); border-color: rgba(124, 245, 213, 0.4); background: linear-gradient(180deg, rgba(124, 245, 213, 0.07), rgba(255, 255, 255, 0.015)); }
+.skill:hover { transform: translateY(-4px) scale(1.01); border-color: rgba(124, 245, 213, 0.4); background: linear-gradient(180deg, rgba(124, 245, 213, 0.07), rgba(255, 255, 255, 0.015)); }
 .skill dt {
     font-size: 10.5px;
     letter-spacing: 0.16em;
@@ -592,7 +592,7 @@ main, .foot { position: relative; z-index: 1; }
     color: var(--teal);
     margin-bottom: 6px;
 }
-.skill dd { margin: 0; font-size: 14px; color: #d6d3e4; line-height: 1.6; font-weight: 300; }
+.skill dd { margin: 0; font-size: 15px; color: #d6d3e4; line-height: 1.6; font-weight: 300; }
 
 /* ---------- contact ---------- */
 .contact { padding: 120px 0 0; scroll-margin-top: 90px; }
@@ -662,4 +662,105 @@ main, .foot { position: relative; z-index: 1; }
     }
     .reveal { opacity: 1; transform: none; }
     .photo-ring { transition: none; }
+}
+
+/* ---------- motion variants ---------- */
+.reveal {
+    transition: opacity 0.85s var(--ease), transform 0.85s var(--ease),
+                filter 0.9s var(--ease), clip-path 1.05s var(--ease);
+}
+.reveal.is-left:not(.is-in) { transform: translateX(-58px); }
+.reveal.is-right:not(.is-in) { transform: translateX(58px); }
+.reveal.is-scale:not(.is-in) { transform: scale(0.93) translateY(8px); }
+.reveal.is-blur:not(.is-in) { filter: blur(10px); }
+.reveal.is-in.is-blur { filter: blur(0); }
+.reveal.is-wipe {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 100% 0 0);
+}
+.reveal.is-wipe.is-in { clip-path: inset(0 0 0 0); }
+
+/* letter-by-letter name */
+.name.is-split { opacity: 1; transform: none; }
+.name .w { display: inline-block; white-space: nowrap; }
+.name .ch {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.55em) rotate(3deg);
+    transition: opacity 0.5s var(--ease), transform 0.7s var(--ease);
+    transition-delay: calc(var(--i) * 28ms);
+}
+.name.is-in .ch { opacity: 1; transform: none; }
+
+/* pinned horizontal skills band */
+.skills-pin { position: relative; height: 260vh; margin-top: 40px; }
+.skills-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    overflow: hidden;
+}
+.skills-head {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+}
+.skills-head h2 { font-size: clamp(28px, 4vw, 42px); }
+.skills-hint {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.skills-hint i {
+    width: 26px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(124, 245, 213, 0.1), var(--teal));
+    position: relative;
+    animation: hint 2.4s ease-in-out infinite;
+}
+@keyframes hint { 0%, 100% { opacity: 0.35; transform: translateX(0); } 50% { opacity: 1; transform: translateX(6px); } }
+.skills-track {
+    display: flex;
+    gap: 18px;
+    padding: 0 24px;
+    will-change: transform;
+}
+.skills-track .skill {
+    flex: 0 0 clamp(280px, 31vw, 400px);
+    min-height: 210px;
+    padding: 26px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+@media (max-width: 759px) {
+    .skills-pin { height: auto; margin-top: 18px; }
+    .skills-stage { position: static; height: auto; display: block; overflow: visible; }
+    .skills-track { flex-direction: column; gap: 12px; transform: none !important; }
+    .skills-track .skill { flex: 1 1 auto; min-height: 0; }
+    .reveal.is-left:not(.is-in), .reveal.is-right:not(.is-in) { transform: translateY(22px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skills-pin { height: auto; margin-top: 18px; }
+    .skills-stage { position: static; height: auto; overflow: visible; display: block; }
+    .skills-track { flex-wrap: wrap; transform: none !important; }
+    .reveal.is-wipe { clip-path: none; }
+    .reveal.is-blur { filter: none; }
+    .name .ch { opacity: 1; transform: none; }
 }

@@ -45,11 +45,11 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <p class="chip reveal"><i class="dot"></i>Open to machine learning work · 2026</p>
-        <h1 class="name reveal">Saeed Seleim</h1>
-        <p class="role reveal">Machine learning <span>&amp;</span> data science</p>
-        <p class="intro reveal">Computer science student at Ain Shams University, working in Python on machine learning and deep learning projects, from data cleaning and model comparison to a working Streamlit app. Also experienced in SQL schema design and C/C++ systems work. Vice Head of the Artificial Intelligence committee at ConnectX.</p>
-        <div class="hero-actions reveal">
+        <p class="chip reveal is-left"><i class="dot"></i>Open to machine learning work · 2026</p>
+        <h1 class="name reveal" data-split>Saeed Seleim</h1>
+        <p class="role reveal is-left">Machine learning <span>&amp;</span> data science</p>
+        <p class="intro reveal is-blur">Computer science student at Ain Shams University, working in Python on machine learning and deep learning projects, from data cleaning and model comparison to a working Streamlit app. Also experienced in SQL schema design and C/C++ systems work. Vice Head of the Artificial Intelligence committee at ConnectX.</p>
+        <div class="hero-actions reveal is-blur">
           <a class="btn" href="mailto:saeedseliem9@gmail.com">Email me</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/saeed-seliem-7a68a434b" target="_blank" rel="noreferrer">LinkedIn</a>
           <a class="btn btn-ghost" href="https://github.com/sa3edseliem" target="_blank" rel="noreferrer">GitHub</a>
@@ -61,7 +61,7 @@
         </dl>
       </div>
 
-      <figure class="hero-photo reveal">
+      <figure class="hero-photo reveal is-scale">
         <div class="photo-ring">
           <div class="photo">
             <span class="photo-fallback">SS</span>
@@ -82,7 +82,7 @@
 
   <section class="section" id="projects">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <header class="sec-head reveal is-wipe">
         <span class="sec-num">01</span>
         <h2>Projects</h2>
         <p class="sec-note">Five builds, from a fraud detector to a relational schema.</p>
@@ -182,12 +182,12 @@
 
   <section class="section" id="experience">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <header class="sec-head reveal is-wipe">
         <span class="sec-num">02</span>
         <h2>Experience</h2>
       </header>
       <div class="timeline">
-        <article class="job reveal">
+        <article class="job reveal is-wipe">
           <span class="job-dot" aria-hidden="true"></span>
           <p class="job-when">Nov 2026 – present</p>
           <div class="job-body">
@@ -205,12 +205,12 @@
 
   <section class="section" id="education">
     <div class="wrap">
-      <header class="sec-head reveal">
+      <header class="sec-head reveal is-wipe">
         <span class="sec-num">03</span>
         <h2>Education</h2>
       </header>
       <div class="timeline">
-        <article class="job reveal">
+        <article class="job reveal is-wipe">
           <span class="job-dot" aria-hidden="true"></span>
           <p class="job-when">Sep 2024 – Jun 2028</p>
           <div class="job-body">
@@ -223,24 +223,24 @@
         </article>
       </div>
 
-      <header class="sec-head sub reveal" id="training">
+      <header class="sec-head sub reveal is-wipe" id="training">
         <span class="sec-num">04</span>
         <h2>Training and certifications</h2>
       </header>
       <ul class="list">
-        <li class="row reveal">
+        <li class="row reveal is-wipe">
           <div><h3>HCIA-AI V4.0</h3><p>NTI with Huawei. 80 training hours, overall score 93.5%: data preparation, machine learning, deep learning and AI applications.</p></div>
           <span>Sep 2026</span>
         </li>
-        <li class="row reveal">
+        <li class="row reveal is-wipe">
           <div><h3>Data Science Summer Training</h3><p>Students for Egypt and the FCIS Student Union: predictive modelling with regression, SVM and random forest.</p></div>
           <span></span>
         </li>
-        <li class="row reveal">
+        <li class="row reveal is-wipe">
           <div><h3>AI Literacy Program</h3><p>MCIT “AI Empower Yourself” initiative with Microsoft, delivered by Fast Lane.</p></div>
           <span>Jun 2026</span>
         </li>
-        <li class="row reveal">
+        <li class="row reveal is-wipe">
           <div><h3>DataCamp Scholarship</h3><p>Flashat × DataCamp: Introduction to Python and Intermediate Python, 4 hours each.</p></div>
           <span>Aug 2026</span>
         </li>
@@ -249,27 +249,30 @@
   </section>
 
   <section class="section" id="skills">
-    <div class="wrap">
-      <header class="sec-head reveal">
-        <span class="sec-num">05</span>
-        <h2>Skills</h2>
-      </header>
-      <dl class="skills">
-        <div class="skill reveal"><dt>Languages</dt><dd>Python, C, C++</dd></div>
-        <div class="skill reveal"><dt>Machine learning</dt><dd>scikit-learn, pandas, NumPy, Matplotlib, Seaborn, SMOTE, GridSearchCV, cross-validation</dd></div>
-        <div class="skill reveal"><dt>Deep learning</dt><dd>TensorFlow, Keras, MLP, autoencoders, stacking ensembles</dd></div>
-        <div class="skill reveal"><dt>Databases</dt><dd>Relational design, normalization, SQL</dd></div>
-        <div class="skill reveal"><dt>Tools</dt><dd>Streamlit, Jupyter and Google Colab, GitHub, Arduino Uno</dd></div>
-        <div class="skill reveal"><dt>Languages spoken</dt><dd>Arabic (native), English (good)</dd></div>
-      </dl>
+    <div class="skills-pin" id="skills-pin">
+      <div class="skills-stage">
+        <div class="skills-head">
+          <span class="sec-num">05</span>
+          <h2>Skills</h2>
+          <span class="skills-hint">Keep scrolling <i aria-hidden="true"></i></span>
+        </div>
+        <div class="skills-track" id="skills-track">
+          <div class="skill reveal is-scale"><dt>Languages</dt><dd>Python, C, C++</dd></div>
+          <div class="skill reveal is-scale"><dt>Machine learning</dt><dd>scikit-learn, pandas, NumPy, Matplotlib, Seaborn, SMOTE, GridSearchCV, cross-validation</dd></div>
+          <div class="skill reveal is-scale"><dt>Deep learning</dt><dd>TensorFlow, Keras, MLP, autoencoders, stacking ensembles</dd></div>
+          <div class="skill reveal is-scale"><dt>Databases</dt><dd>Relational design, normalization, SQL</dd></div>
+          <div class="skill reveal is-scale"><dt>Tools</dt><dd>Streamlit, Jupyter and Google Colab, GitHub, Arduino Uno</dd></div>
+          <div class="skill reveal is-scale"><dt>Languages spoken</dt><dd>Arabic (native), English (good)</dd></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <h2 class="reveal">Let’s build something<span class="grad">.</span></h2>
-      <p class="reveal">Email is the fastest way to reach me. I read everything.</p>
-      <div class="contact-actions reveal">
+      <h2 class="reveal is-scale">Let’s build something<span class="grad">.</span></h2>
+      <p class="reveal is-blur">Email is the fastest way to reach me. I read everything.</p>
+      <div class="contact-actions reveal is-blur">
         <a class="btn btn-big" href="mailto:saeedseliem9@gmail.com">saeedseliem9@gmail.com</a>
         <button class="btn btn-ghost" type="button" id="copy" data-text="saeedseliem9@gmail.com">Copy email</button>
       </div>

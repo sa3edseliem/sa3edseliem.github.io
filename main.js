@@ -9,6 +9,33 @@
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* split the hero name into letters */
+  $$('[data-split]').forEach((el) => {
+    const text = el.textContent.trim();
+    el.textContent = '';
+    el.classList.add('is-split');
+    let i = 0;
+    text.split(/\s+/).forEach((word, wi, arr) => {
+      const w = document.createElement('span');
+      w.className = 'w';
+      for (const ch of word) {
+        const span = document.createElement('span');
+        span.className = 'ch';
+        span.style.setProperty('--i', String(i));
+        span.textContent = ch;
+        w.appendChild(span);
+        i += 1;
+      }
+      el.appendChild(w);
+      if (wi < arr.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  /* alternate horizontal entry for project cards */
+  $$('#grid .card').forEach((card, i) => {
+    card.classList.add(i % 2 === 0 ? 'is-left' : 'is-right');
+  });
+
   /* stagger: give each reveal element in a group its own delay */
   $$('.reveal').forEach((el) => {
     const sibs = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'));
@@ -41,6 +68,21 @@
   const blobs = $$('[data-speed]');
   let ticking = false;
 
+  /* pinned horizontal band for skills */
+  const pinEl = $('#skills-pin');
+  const track = $('#skills-track');
+  const pinned = !reduce && window.matchMedia('(min-width: 760px)').matches;
+
+  const updatePin = () => {
+    if (!pinEl || !track || !pinned) return;
+    const rect = pinEl.getBoundingClientRect();
+    const travel = pinEl.offsetHeight - window.innerHeight;
+    if (travel <= 0) return;
+    const progress = Math.min(1, Math.max(0, -rect.top / travel));
+    const distance = Math.max(0, track.scrollWidth - window.innerWidth + 48);
+    track.style.transform = 'translate3d(' + (-progress * distance).toFixed(1) + 'px,0,0)';
+  };
+
   const onScroll = () => {
     const y = window.scrollY || window.pageYOffset || 0;
     if (bar) bar.classList.toggle('is-stuck', y > 20);
@@ -56,6 +98,7 @@
         const speed = parseFloat(b.dataset.speed) || 0.08;
         b.style.transform = 'translate3d(0,' + (-y * speed).toFixed(1) + 'px,0)';
       }
+      updatePin();
     }
     ticking = false;
   };

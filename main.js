@@ -45,21 +45,33 @@
 
   /* scroll reveals */
   const revealEls = $$('.reveal');
-  if (reduce || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-in'));
+  const showAll = () => revealEls.forEach((el) => el.classList.add('is-in'));
+  if (reduce) {
+    showAll();
   } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
-    );
-    revealEls.forEach((el) => io.observe(el));
+    /* geometry-based, so a missing or interrupted observer can never hide content */
+    const checkReveals = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      for (const el of revealEls) {
+        if (el.classList.contains('is-in')) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.94 && r.bottom > -80) el.classList.add('is-in');
+      }
+    };
+    if (window.__revGuard) { clearTimeout(window.__revGuard); }
+    window.__checkReveals = checkReveals;
+    checkReveals();
+    window.addEventListener('load', checkReveals);
+    window.addEventListener('resize', checkReveals, { passive: true });
+    document.addEventListener('visibilitychange', checkReveals);
+    /* last resort: nothing stays hidden */
+    setTimeout(() => {
+      for (const el of revealEls) {
+        if (el.classList.contains('is-in')) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top < (window.innerHeight || 800) * 2.5) el.classList.add('is-in');
+      }
+    }, 2500);
   }
 
   /* header state, scroll progress, parallax */
@@ -81,9 +93,12 @@
     const progress = Math.min(1, Math.max(0, -rect.top / travel));
     const distance = Math.max(0, track.scrollWidth - window.innerWidth + 48);
     track.style.transform = 'translate3d(' + (-progress * distance).toFixed(1) + 'px,0,0)';
+    const railFill = document.getElementById('skills-rail-fill');
+    if (railFill) railFill.style.width = (progress * 100).toFixed(1) + '%';
   };
 
   const onScroll = () => {
+    if (window.__checkReveals) window.__checkReveals();
     const y = window.scrollY || window.pageYOffset || 0;
     if (bar) bar.classList.toggle('is-stuck', y > 20);
 

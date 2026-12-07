@@ -878,3 +878,11 @@ html.js .reveal.is-wipe.is-in { clip-path: inset(0 0 0 0); }
     html.js .name .ch { opacity: 1 !important; transform: none !important; }
 }
 html:not(.js) .reveal { opacity: 1; transform: none; clip-path: none; filter: none; }
+
+/* project card images */
+.card-media { margin: -2px -2px 14px; border-radius: 12px; overflow: hidden; aspect-ratio: 3 / 2; background: #050806; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+.card:hover .card-media img { transform: scale(1.05); }
+.card .motif { display: none; }
+.lightbox-visual img { width: 100%; height: 100%; object-fit: cover; }
+.lightbox-visual .motif { display: none; }

@@ -287,7 +287,9 @@
     const openCard = (card) => {
       const motif = card.querySelector('.motif');
       lbVisual.innerHTML = '';
-      if (motif) lbVisual.appendChild(motif.cloneNode(true));
+      const pic = card.querySelector('.card-media img');
+      if (pic) lbVisual.appendChild(pic.cloneNode(true));
+      else if (motif) lbVisual.appendChild(motif.cloneNode(true));
       lbVisual.dataset.cat = card.dataset.cat || '';
       lbCat.textContent = (card.querySelector('.card-cat') || {}).textContent || '';
       lbTitle.textContent = (card.querySelector('h3') || {}).textContent || '';

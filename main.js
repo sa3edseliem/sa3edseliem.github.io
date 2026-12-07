@@ -477,21 +477,25 @@
 
 /* background robot: one full turn from the top of the page to the bottom */
 (() => {
-  const bot = document.querySelector('.bg-bot .bot');
-  if (!bot) return;
+  const img = document.querySelector('.bg-bot .bot-frame');
+  if (!img) return;
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const N = 25;
+  const script = document.querySelector('script[src*="main.js"]');
+  const src0 = script ? script.getAttribute('src') : '';
+  const q = src0 && src0.indexOf('?') > -1 ? src0.slice(src0.indexOf('?')) : '';
+  const srcs = Array.from({ length: N }, (_, i) => 'bot-' + String(i).padStart(2, '0') + '.png' + q);
+  srcs.forEach((s) => { const im = new Image(); im.src = s; });
   let raf = 0;
-  const target = () => {
-    if (mq.matches) return 0;
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    if (max <= 0) return 0;
-    const p = Math.min(1, Math.max(0, window.scrollY / max));
-    return p * 360;
-  };
+  let last = -1;
   const paint = () => {
     raf = 0;
-    bot.style.transform = 'rotateY(' + target().toFixed(2) + 'deg)';
+    if (mq.matches) { if (last !== 0) { last = 0; img.src = srcs[0]; } return; }
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    const i = Math.min(N - 1, Math.round(p * (N - 1)));
+    if (i !== last) { last = i; img.src = srcs[i]; }
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
   window.addEventListener('scroll', kick, { passive: true });

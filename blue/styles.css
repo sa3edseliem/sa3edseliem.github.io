@@ -1023,18 +1023,20 @@ html:not(.js) .reveal { opacity: 1; transform: none; clip-path: none; filter: no
     .hero-grid {
         --lane: clamp(230px, 22vw, 300px);
         --strip: calc(max(0px, (100vw - 1288px) / 2) + var(--lane) - 70px);
-        --head-w: clamp(300px, calc(var(--strip) * 1.92), 940px);
+        --head-w: max(var(--strip), min(clamp(300px, calc(var(--strip) * 1.92), 940px), 58vh));
         position: relative;
         max-width: 1240px;
-        grid-template-columns: minmax(0, 1fr) clamp(200px, 20vw, 280px);
+        grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 320px);
         column-gap: clamp(28px, 3vw, 48px);
         row-gap: 30px;
         padding-left: var(--lane);
     }
+    .hero-photo { width: 100%; }
+    .photo-ring { width: min(100%, 320px); }
     .hero-head {
         display: block;
         position: absolute;
-        left: calc(var(--lane) - 70px - 0.935 * var(--head-w));
+        left: min(calc(var(--lane) - 70px - var(--head-w)), calc(var(--head-w) * -0.25));
         bottom: -30px;
         width: var(--head-w);
         z-index: 0;

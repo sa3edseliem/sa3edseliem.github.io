@@ -236,6 +236,12 @@
     filterBar.innerHTML = mk('all', 'All', cards.length, true) + cats.map((c) => mk(c.key, c.label, c.n, false)).join('');
     const note = $('#projects .sec-note');
     if (note) note.textContent = cards.length + ' projects across ' + cats.length + ' areas.';
+    /* keep the hero Projects counter honest if cards are added or removed */
+    const projStat = Array.from(document.querySelectorAll('.stats div')).find((d) => /projects/i.test((d.querySelector('dt') || {}).textContent || ''));
+    if (projStat) {
+      const dd = projStat.querySelector('dd');
+      if (dd) { dd.dataset.count = String(cards.length); dd.textContent = String(cards.length); }
+    }
   }
   const filters = $$('.filter');
   const empty = $('#grid-empty');

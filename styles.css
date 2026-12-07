@@ -129,6 +129,7 @@ main, .foot { position: relative; z-index: 1; }
     width: auto;
     opacity: 1;
     filter: drop-shadow(0 0 80px rgba(60, 120, 230, 0.28));
+    transition: opacity 0.3s linear;
 }
 @media (max-width: 1024px) {
     .bot-frame { right: -6vw; height: 70vh; opacity: 0.95; }

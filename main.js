@@ -488,12 +488,21 @@
   srcs.forEach((s) => { const im = new Image(); im.src = s; });
   let raf = 0;
   let last = -1;
+  /* visible in the hero, out of the way behind the content sections, back for the closing panel */
+  const fade = (p) => {
+    if (p < 0.06) return 1;
+    if (p < 0.16) return 1 - (p - 0.06) / 0.10;
+    if (p < 0.78) return 0;
+    if (p < 0.87) return (p - 0.78) / 0.09;
+    return 1;
+  };
   const paint = () => {
     raf = 0;
-    if (mq.matches) { if (last !== 0) { last = 0; img.src = srcs[0]; } return; }
     const doc = document.documentElement;
     const max = doc.scrollHeight - window.innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    img.style.opacity = String(fade(p));
+    if (mq.matches) { if (last !== 0) { last = 0; img.src = srcs[0]; } return; }
     const i = Math.min(N - 1, Math.round(p * (N - 1)));
     if (i !== last) { last = i; img.src = srcs[i]; }
   };

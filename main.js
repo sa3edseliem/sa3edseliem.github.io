@@ -220,9 +220,24 @@
     }
   }
 
-  /* project filters */
-  const filters = $$('.filter');
+  /* project filters: built from the cards, so adding a card needs no other edit */
   const cards = $$('#grid .card');
+  const filterBar = $('.filters');
+  if (filterBar) {
+    const cats = [];
+    cards.forEach((card) => {
+      const key = card.dataset.cat;
+      const label = (card.querySelector('.card-cat') || {}).textContent || key;
+      if (key && !cats.some((c) => c.key === key)) cats.push({ key, label, n: 0 });
+      const hit = cats.find((c) => c.key === key);
+      if (hit) hit.n += 1;
+    });
+    const mk = (key, label, n, on) => '<button type="button" class="filter' + (on ? ' is-on' : '') + '" data-filter="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '<span>' + n + '</span></button>';
+    filterBar.innerHTML = mk('all', 'All', cards.length, true) + cats.map((c) => mk(c.key, c.label, c.n, false)).join('');
+    const note = $('#projects .sec-note');
+    if (note) note.textContent = cards.length + ' projects, from machine learning to systems.';
+  }
+  const filters = $$('.filter');
   const empty = $('#grid-empty');
 
   const applyFilter = (filter) => {
@@ -320,10 +335,28 @@
         lbTags.appendChild(copy);
       });
       lastFocus = document.activeElement;
+      const from = pic ? pic.getBoundingClientRect() : card.getBoundingClientRect();
       lb.hidden = false;
       document.body.style.overflow = 'hidden';
+      /* the image flies from the card into the left column */
+      lbVisual.classList.remove('is-landing');
+      lbVisual.style.transform = '';
+      if (!reduce && from.width) {
+        const to = lbVisual.getBoundingClientRect();
+        if (to.width && to.height) {
+          const sx = from.width / to.width;
+          const sy = from.height / to.height;
+          lbVisual.classList.add('is-flying');
+          lbVisual.style.transform = 'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px) scale(' + sx + ',' + sy + ')';
+          void lbVisual.offsetWidth;
+        }
+      }
       requestAnimationFrame(() => {
-        lb.classList.add('is-open');
+        lbVisual.classList.remove('is-flying');
+        lbVisual.classList.add('is-landing');
+        lbVisual.style.transform = 'none';
+        lb.classList.add('is-open', 'is-travel');
+        window.setTimeout(() => lb.classList.remove('is-travel'), 750);
         const btn = lb.querySelector('.lightbox-close');
         if (btn) btn.focus();
       });

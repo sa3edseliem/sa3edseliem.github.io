@@ -913,3 +913,41 @@ html:not(.js) .reveal { opacity: 1; transform: none; clip-path: none; filter: no
 .chip { padding: 5px 11px; border-radius: 999px; font-size: 13px; border: 1px solid var(--line-strong); color: #d8ecdf; background: rgba(5, 8, 6, 0.5); transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
 .chip:hover { transform: translateY(-2px) scale(1.06); background: var(--teal); color: #050806; border-color: var(--teal); }
 .skill-card.is-lit .chip { border-color: rgba(109, 255, 178, 0.55); }
+
+/* card face: image + name only; details live in the panel */
+.card .card-top, .card .card-meta, .card .card-lede, .card .card-more, .card .card-foot { display: none; }
+.card { padding-bottom: 20px; }
+.card .card-media { margin: -2px -2px 16px; }
+.card h3 { margin-top: 0; font-size: 19px; }
+
+/* two-column panel: image travels left, details appear beside it */
+.lightbox-panel { width: min(1080px, 100%); display: grid; grid-template-columns: minmax(0, 1fr); transform: none; transition: opacity 0.3s ease; }
+.lightbox.is-open .lightbox-panel { transform: none; }
+@media (min-width: 760px) {
+    .lightbox-panel { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: stretch; }
+    .lightbox-visual { height: auto; min-height: 380px; border-bottom: 0; border-right: 1px solid var(--line); }
+    .lightbox-body { padding: 56px 34px 34px; justify-content: center; }
+}
+.lightbox-visual { z-index: 2; transform-origin: 0 0; overflow: hidden; }
+.lightbox-visual.is-flying { transition: none; }
+.lightbox-visual.is-landing { transition: transform 0.65s var(--ease), border-radius 0.65s var(--ease); }
+.lightbox-body > * { opacity: 0; transform: translateX(34px); transition: opacity 0.5s ease, transform 0.7s var(--ease); }
+.lightbox.is-open .lightbox-body > * { opacity: 1; transform: none; }
+.lightbox.is-open .lightbox-body > :nth-child(1) { transition-delay: 0.30s; }
+.lightbox.is-open .lightbox-body > :nth-child(2) { transition-delay: 0.36s; }
+.lightbox.is-open .lightbox-body > :nth-child(3) { transition-delay: 0.42s; }
+.lightbox.is-open .lightbox-body > :nth-child(4) { transition-delay: 0.48s; }
+.lightbox.is-open .lightbox-body > :nth-child(5) { transition-delay: 0.54s; }
+.lightbox.is-open .lightbox-body > :nth-child(6) { transition-delay: 0.60s; }
+@media (prefers-reduced-motion: reduce) {
+    .lightbox-body > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* keep the flying image visible: panel chrome fades in behind it */
+.lightbox-panel { background: transparent; border-color: transparent; opacity: 1; transition: border-color 0.4s ease; isolation: isolate; }
+.lightbox-panel::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(180deg, #0a1610, #050806); opacity: 0; transition: opacity 0.4s ease; }
+.lightbox.is-open .lightbox-panel { border-color: var(--line-strong); opacity: 1; }
+.lightbox.is-open .lightbox-panel::before { opacity: 1; }
+.lightbox.is-travel .lightbox-panel { overflow: visible; }
+.lightbox-visual { border-radius: 0; }
+@media (min-width: 760px) { .lightbox-visual { border-radius: 22px 0 0 22px; } }

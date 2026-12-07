@@ -546,3 +546,23 @@
   if (mq.addEventListener) mq.addEventListener('change', () => { tx = 0; ty = 0; kick(); });
   if (fine.addEventListener) fine.addEventListener('change', () => { tx = 0; ty = 0; kick(); });
 })();
+
+/* bust eye tracking */
+(function () {
+  var eyes = [].slice.call(document.querySelectorAll('.bust-eye'));
+  if (!eyes.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var tx = 0, ty = 0, cx = 0, cy = 0;
+  window.addEventListener('mousemove', function (e) {
+    tx = (e.clientX / window.innerWidth - 0.5) * 17;
+    ty = (e.clientY / window.innerHeight - 0.5) * 11;
+  }, { passive: true });
+  function tick() {
+    cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;
+    var t = 'translate(' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ')';
+    for (var i = 0; i < eyes.length; i++) eyes[i].setAttribute('transform', t);
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();

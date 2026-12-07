@@ -517,3 +517,32 @@
   if (mq.addEventListener) mq.addEventListener('change', kick);
   kick();
 })();
+
+/* android head: the eye follows the cursor */
+(() => {
+  const head = document.querySelector('.hero-head');
+  const eye = document.getElementById('headEye');
+  if (!head || !eye) return;
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+  const paint = () => {
+    cx += (tx - cx) * 0.16; cy += (ty - cy) * 0.16;
+    eye.setAttribute('transform', 'translate(' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ')');
+    if (Math.abs(tx - cx) > 0.04 || Math.abs(ty - cy) > 0.04) { raf = requestAnimationFrame(paint); }
+    else { raf = 0; }
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const onMove = (e) => {
+    if (mq.matches || !fine.matches) return;
+    const r = head.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(320, window.innerWidth * 0.45);
+    const dy = (e.clientY - (r.top + r.height / 2)) / Math.max(300, window.innerHeight * 0.55);
+    tx = Math.max(-1, Math.min(1, dx)) * 11;
+    ty = Math.max(-1, Math.min(1, dy)) * 8;
+    kick();
+  };
+  window.addEventListener('mousemove', onMove, { passive: true });
+  if (mq.addEventListener) mq.addEventListener('change', () => { tx = 0; ty = 0; kick(); });
+  if (fine.addEventListener) fine.addEventListener('change', () => { tx = 0; ty = 0; kick(); });
+})();

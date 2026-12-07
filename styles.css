@@ -340,7 +340,7 @@ main, .foot { position: relative; z-index: 1; }
     pointer-events: none;
 }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
-.photo-machine { clip-path: inset(0 0 0 50.298%); }
+.photo-machine { clip-path: inset(0 0 0 49.7024%); }
 .photo-fallback {
     font-family: 'Sora', sans-serif;
     font-size: 64px;

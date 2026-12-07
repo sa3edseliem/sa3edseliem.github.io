@@ -490,12 +490,12 @@
   let last = -1;
   /* visible in the hero, out of the way behind the content sections, back for the closing panel */
   const fade = (p) => {
-    const dim = 0.22;
-    if (p < 0.06) return 1;
-    if (p < 0.16) return 1 - (1 - dim) * (p - 0.06) / 0.10;
+    const hero = 0.5, dim = 0.22, foot = 0.28;
+    if (p < 0.06) return hero;
+    if (p < 0.16) return hero - (hero - dim) * (p - 0.06) / 0.10;
     if (p < 0.78) return dim;
-    if (p < 0.87) return dim + (1 - dim) * (p - 0.78) / 0.09;
-    return 1;
+    if (p < 0.87) return dim + (foot - dim) * (p - 0.78) / 0.09;
+    return foot;
   };
   const paint = () => {
     raf = 0;
@@ -504,6 +504,9 @@
     const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     const cap = window.innerWidth <= 620 ? 0.32 : (window.innerWidth <= 1024 ? 0.75 : 1);
     img.style.opacity = String(fade(p) * cap);
+    /* in the closing panel the figure drops lower so its head clears the skills cards */
+    const k = p <= 0.78 ? 0 : (p >= 0.87 ? 1 : (p - 0.78) / 0.09);
+    img.style.transform = 'translateY(calc(-50% + ' + (k * 17).toFixed(1) + 'vh)) scale(' + (1 - 0.24 * k).toFixed(3) + ')';
     if (mq.matches) { if (last !== 0) { last = 0; img.src = srcs[0]; } return; }
     const i = Math.min(N - 1, Math.round(p * (N - 1)));
     if (i !== last) { last = i; img.src = srcs[i]; }

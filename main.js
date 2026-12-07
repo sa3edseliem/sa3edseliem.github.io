@@ -474,3 +474,33 @@
     });
   }
 })();
+
+/* background robot: one full turn from the top of the page to the bottom */
+(() => {
+  const bot = document.querySelector('.bg-bot .bot');
+  if (!bot) return;
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let raf = 0;
+  let cur = 0;
+  const target = () => {
+    if (mq.matches) return 0;
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    if (max <= 0) return 0;
+    const p = Math.min(1, Math.max(0, window.scrollY / max));
+    return p * 360;
+  };
+  const tick = () => {
+    raf = 0;
+    const t = target();
+    cur += (t - cur) * 0.16;
+    if (Math.abs(t - cur) < 0.08) cur = t;
+    bot.style.transform = 'rotateY(' + cur.toFixed(2) + 'deg)';
+    if (cur !== t) raf = requestAnimationFrame(tick);
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick, { passive: true });
+  if (mq.addEventListener) mq.addEventListener('change', kick);
+  kick();
+})();

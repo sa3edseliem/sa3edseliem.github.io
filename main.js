@@ -1,0 +1,258 @@
+(() => {
+  'use strict';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /* footer year */
+  const yearEl = $('#year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* stagger: give each reveal element in a group its own delay */
+  $$('.reveal').forEach((el) => {
+    const sibs = Array.from(el.parentElement.children).filter((c) => c.classList.contains('reveal'));
+    const i = sibs.indexOf(el);
+    if (i > 0) el.style.setProperty('--d', i * 70 + 'ms');
+  });
+
+  /* scroll reveals */
+  const revealEls = $$('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  }
+
+  /* header state, scroll progress, parallax */
+  const bar = $('.bar');
+  const progress = $('#progress');
+  const blobs = $$('[data-speed]');
+  let ticking = false;
+
+  const onScroll = () => {
+    const y = window.scrollY || window.pageYOffset || 0;
+    if (bar) bar.classList.toggle('is-stuck', y > 20);
+
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      progress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    }
+
+    if (!reduce) {
+      for (const b of blobs) {
+        const speed = parseFloat(b.dataset.speed) || 0.08;
+        b.style.transform = 'translate3d(0,' + (-y * speed).toFixed(1) + 'px,0)';
+      }
+    }
+    ticking = false;
+  };
+
+  const requestScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(onScroll);
+    }
+  };
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll);
+  onScroll();
+
+  /* active nav link */
+  const navLinks = $$('.bar-nav a');
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  if (sections.length && 'IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const id = '#' + e.target.id;
+          navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+
+  /* count-up figures, keeping any trailing unit span */
+  const counters = $$('[data-count]');
+
+  const runCounter = (el) => {
+    const target = parseFloat(el.dataset.count) || 0;
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const unit = el.querySelector('span');
+    let node = null;
+    for (const n of el.childNodes) {
+      if (n.nodeType === 3 && n.nodeValue.trim() !== '') {
+        node = n;
+        break;
+      }
+    }
+    if (!node) {
+      node = document.createTextNode('');
+      el.insertBefore(node, el.firstChild);
+    }
+    const write = (v) => {
+      node.nodeValue = decimals ? v.toFixed(decimals) : String(Math.round(v));
+    };
+
+    if (reduce) {
+      write(target);
+      return;
+    }
+    const dur = 1100;
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      write(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if (counters.length) {
+    if ('IntersectionObserver' in window) {
+      const cio = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              runCounter(e.target);
+              cio.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.6 }
+      );
+      counters.forEach((el) => cio.observe(el));
+    } else {
+      counters.forEach(runCounter);
+    }
+  }
+
+  /* project filters */
+  const filters = $$('.filter');
+  const cards = $$('#grid .card');
+  const empty = $('#grid-empty');
+
+  const applyFilter = (filter) => {
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = filter === 'all' || card.dataset.cat === filter;
+      if (match) {
+        shown += 1;
+        card.hidden = false;
+        card.classList.remove('is-in');
+        card.style.setProperty('--d', shown * 55 + 'ms');
+        requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add('is-in')));
+      } else {
+        card.hidden = true;
+        card.classList.remove('is-in');
+      }
+    });
+    if (empty) empty.hidden = shown !== 0;
+  };
+
+  filters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('is-on')) return;
+      filters.forEach((b) => {
+        b.classList.remove('is-on');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-on');
+      btn.setAttribute('aria-pressed', 'true');
+      applyFilter(btn.dataset.filter || 'all');
+    });
+  });
+
+  /* "More" toggles on cards */
+  $$('.more-btn').forEach((btn) => {
+    const label = Array.from(btn.childNodes).find((n) => n.nodeType === 3 && n.nodeValue.trim() !== '');
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      if (!card) return;
+      const open = card.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.nodeValue = open ? 'Less ' : 'More ';
+    });
+  });
+
+  /* card glow follows the pointer, plus a small tilt */
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduce) {
+    cards.forEach((card) => {
+      card.addEventListener('pointermove', (ev) => {
+        const r = card.getBoundingClientRect();
+        const x = ev.clientX - r.left;
+        const y = ev.clientY - r.top;
+        card.style.setProperty('--mx', x.toFixed(0) + 'px');
+        card.style.setProperty('--my', y.toFixed(0) + 'px');
+        const rx = ((y / r.height - 0.5) * -2.6).toFixed(2);
+        const ry = ((x / r.width - 0.5) * 2.6).toFixed(2);
+        card.style.transform =
+          'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-3px)';
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  /* copy email */
+  const copyBtn = $('#copy');
+  if (copyBtn) {
+    const original = copyBtn.textContent;
+    copyBtn.addEventListener('click', async () => {
+      const value = copyBtn.dataset.text || '';
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+          ok = true;
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = value;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      } catch (err) {
+        ok = false;
+      }
+      copyBtn.textContent = ok ? 'Copied' : 'Press ⌘C';
+      window.setTimeout(() => {
+        copyBtn.textContent = original;
+      }, 1800);
+    });
+  }
+
+  /* if the photo is missing, keep the monogram readable */
+  const photoImg = $('.photo img');
+  if (photoImg) {
+    photoImg.addEventListener('error', () => {
+      photoImg.remove();
+      const ring = $('.photo-ring');
+      if (ring) ring.classList.add('no-photo');
+    });
+  }
+})();

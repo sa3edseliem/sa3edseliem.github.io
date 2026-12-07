@@ -490,10 +490,11 @@
   let last = -1;
   /* visible in the hero, out of the way behind the content sections, back for the closing panel */
   const fade = (p) => {
+    const dim = 0.22;
     if (p < 0.06) return 1;
-    if (p < 0.16) return 1 - (p - 0.06) / 0.10;
-    if (p < 0.78) return 0;
-    if (p < 0.87) return (p - 0.78) / 0.09;
+    if (p < 0.16) return 1 - (1 - dim) * (p - 0.06) / 0.10;
+    if (p < 0.78) return dim;
+    if (p < 0.87) return dim + (1 - dim) * (p - 0.78) / 0.09;
     return 1;
   };
   const paint = () => {

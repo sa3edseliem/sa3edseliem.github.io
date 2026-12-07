@@ -502,7 +502,8 @@
     const doc = document.documentElement;
     const max = doc.scrollHeight - window.innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    img.style.opacity = String(fade(p));
+    const cap = window.innerWidth <= 620 ? 0.32 : (window.innerWidth <= 1024 ? 0.75 : 1);
+    img.style.opacity = String(fade(p) * cap);
     if (mq.matches) { if (last !== 0) { last = 0; img.src = srcs[0]; } return; }
     const i = Math.min(N - 1, Math.round(p * (N - 1)));
     if (i !== last) { last = i; img.src = srcs[i]; }

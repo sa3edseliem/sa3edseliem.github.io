@@ -135,7 +135,7 @@ main, .foot { position: relative; z-index: 1; }
     .bot-frame { right: -6vw; height: 70vh; opacity: 0.95; }
 }
 @media (max-width: 620px) {
-    .bot-frame { right: -14vw; height: 52vh; opacity: 0.9; }
+    .bot-frame { right: -24vw; height: 52vh; opacity: 0.9; }
 }
 
 /* ---------- top bar ---------- */

@@ -244,7 +244,7 @@ main, .foot { position: relative; z-index: 1; }
     font-weight: 700;
     letter-spacing: -0.045em;
     margin: 22px 0 0;
-    background: linear-gradient(180deg, #ffffff 30%, #9fdcff 100%);
+    background: linear-gradient(180deg, #ffffff 18%, #c9a8ff 62%, #d678ff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -599,7 +599,7 @@ main, .foot { position: relative; z-index: 1; }
 .contact h2 {
     font-size: clamp(38px, 7vw, 76px);
     letter-spacing: -0.045em;
-    background: linear-gradient(180deg, #ffffff 20%, #9fdcff 100%);
+    background: linear-gradient(180deg, #ffffff 12%, #c9a8ff 58%, #d678ff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

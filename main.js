@@ -555,8 +555,8 @@
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var tx = 0, ty = 0, cx = 0, cy = 0;
   window.addEventListener('mousemove', function (e) {
-    tx = (e.clientX / window.innerWidth - 0.5) * 17;
-    ty = (e.clientY / window.innerHeight - 0.5) * 11;
+    tx = (e.clientX / window.innerWidth - 0.5) * 12;
+    ty = (e.clientY / window.innerHeight - 0.5) * 8.5;
   }, { passive: true });
   function tick() {
     cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12;

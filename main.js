@@ -257,6 +257,73 @@
     });
   }
 
+  /* project lightbox */
+  const lb = $('#lightbox');
+  if (lb) {
+    const lbVisual = $('#lb-visual');
+    const lbCat = $('#lb-cat');
+    const lbTitle = $('#lb-title');
+    const lbMeta = $('#lb-meta');
+    const lbLede = $('#lb-lede');
+    const lbMore = $('#lb-more');
+    const lbTags = $('#lb-tags');
+    let lastFocus = null;
+
+    const openCard = (card) => {
+      const motif = card.querySelector('.motif');
+      lbVisual.innerHTML = '';
+      if (motif) lbVisual.appendChild(motif.cloneNode(true));
+      lbVisual.dataset.cat = card.dataset.cat || '';
+      lbCat.textContent = (card.querySelector('.card-cat') || {}).textContent || '';
+      lbTitle.textContent = (card.querySelector('h3') || {}).textContent || '';
+      lbMeta.textContent = (card.querySelector('.card-meta') || {}).textContent || '';
+      lbLede.textContent = (card.querySelector('.card-lede') || {}).textContent || '';
+      lbMore.textContent = (card.querySelector('.card-more p') || {}).textContent || '';
+      lbTags.innerHTML = '';
+      card.querySelectorAll('.tags li').forEach((li) => {
+        const copy = document.createElement('li');
+        copy.textContent = li.textContent;
+        lbTags.appendChild(copy);
+      });
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        lb.classList.add('is-open');
+        const btn = lb.querySelector('.lightbox-close');
+        if (btn) btn.focus();
+      });
+    };
+
+    const closeLb = () => {
+      lb.classList.remove('is-open');
+      document.body.style.overflow = '';
+      window.setTimeout(() => { lb.hidden = true; }, 320);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('click', (ev) => {
+        if (ev.target.closest('.more-btn')) return;
+        openCard(card);
+      });
+      card.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          if (ev.target.closest('.more-btn')) return;
+          ev.preventDefault();
+          openCard(card);
+        }
+      });
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+    });
+
+    lb.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', closeLb));
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && !lb.hidden) closeLb();
+    });
+  }
+
   /* copy email */
   const copyBtn = $('#copy');
   if (copyBtn) {

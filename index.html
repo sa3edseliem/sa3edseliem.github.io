@@ -293,6 +293,23 @@
   </div>
 </footer>
 
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-backdrop" data-close></div>
+  <article class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <button class="lightbox-close" type="button" data-close aria-label="Close project">&times;</button>
+    <div class="lightbox-visual" id="lb-visual" aria-hidden="true"></div>
+    <div class="lightbox-body">
+      <span class="card-cat" id="lb-cat"></span>
+      <h3 id="lb-title"></h3>
+      <p class="card-meta" id="lb-meta"></p>
+      <p class="lightbox-lede" id="lb-lede"></p>
+      <p class="lightbox-more" id="lb-more"></p>
+      <ul class="tags" id="lb-tags"></ul>
+    </div>
+  </article>
+</div>
+
 <script src="main.js"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
     let i = 0;
     text.split(/\s+/).forEach((word, wi, arr) => {
       const w = document.createElement('span');
-      w.className = 'w' + (word.toLowerCase() === 'seleim' ? ' spaced' : '');
+      w.className = 'w' + (word.toLowerCase() === 'seliem' ? ' spaced' : '');
       for (const ch of word) {
         const span = document.createElement('span');
         span.className = 'ch';

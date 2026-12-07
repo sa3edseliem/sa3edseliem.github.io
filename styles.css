@@ -957,35 +957,16 @@ html:not(.js) .reveal { opacity: 1; transform: none; clip-path: none; filter: no
 .lightbox-visual { border-radius: 0; }
 @media (min-width: 760px) { .lightbox-visual { border-radius: 22px 0 0 22px; } }
 
-/* certifications: opened from the hero stat */
-.stats .stat-open { cursor: pointer; border-radius: 10px; outline: none; padding: 4px 6px; margin: -4px -6px; transition: background 0.3s ease; }
-.stats .stat-open dt { text-decoration: underline; text-decoration-color: rgba(109, 255, 178, 0.45); text-underline-offset: 4px; transition: color 0.25s ease, text-decoration-color 0.25s ease; }
-.stats .stat-open dd { transition: color 0.25s ease; }
-.stats .stat-open:hover, .stats .stat-open:focus-visible { background: rgba(109, 255, 178, 0.06); }
-.stats .stat-open:hover dt, .stats .stat-open:focus-visible dt,
-.stats .stat-open:hover dd, .stats .stat-open:focus-visible dd { color: var(--teal); }
-.stats .stat-open:focus-visible { box-shadow: 0 0 0 2px rgba(109, 255, 178, 0.45); }
-
-.lightbox-panel--certs { width: min(720px, 100%); grid-template-columns: minmax(0, 1fr); }
-.lightbox-panel--certs .lightbox-body { padding: 32px 28px 26px; }
-.certs-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.cert-item {
-    display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: center;
-    width: 100%; padding: 10px; text-align: left; font: inherit; color: inherit; cursor: pointer;
-    border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.02);
-    transition: border-color 0.3s ease, background 0.3s ease, transform 0.35s var(--ease);
+/* certifications: names in the list open the document */
+.cert-name {
+    font: inherit; color: inherit; letter-spacing: inherit;
+    background: none; border: 0; margin: 0; padding: 0 0 2px;
+    text-align: left; cursor: pointer;
+    border-bottom: 1px dashed rgba(109, 255, 178, 0.38);
+    transition: color 0.25s ease, border-color 0.25s ease;
 }
-.cert-item:hover, .cert-item:focus-visible { border-color: rgba(109, 255, 178, 0.5); background: rgba(109, 255, 178, 0.06); transform: translateY(-2px); outline: none; }
-.cert-item img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; display: block; border-radius: 7px; background: #fff; box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.95); }
-.cert-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.cert-text strong { font-family: 'Sora', 'Inter', sans-serif; font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; }
-.cert-issuer { font-size: 13.5px; color: #cfe6d8; }
-.cert-meta { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.certs-hint { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
-@media (max-width: 480px) {
-    .cert-item { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
-    .cert-text strong { font-size: 14.5px; }
-}
+.cert-name:hover, .cert-name:focus-visible { color: var(--teal); border-bottom-color: var(--teal); outline: none; }
+.cert-name:focus-visible { box-shadow: 0 0 0 2px rgba(109, 255, 178, 0.35); border-radius: 4px; }
 
 /* certificate viewer */
 .lightbox--viewer { z-index: 300; }

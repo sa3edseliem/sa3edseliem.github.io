@@ -235,7 +235,7 @@
     const mk = (key, label, n, on) => '<button type="button" class="filter' + (on ? ' is-on' : '') + '" data-filter="' + key + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '<span>' + n + '</span></button>';
     filterBar.innerHTML = mk('all', 'All', cards.length, true) + cats.map((c) => mk(c.key, c.label, c.n, false)).join('');
     const note = $('#projects .sec-note');
-    if (note) note.textContent = cards.length + ' projects, from machine learning to systems.';
+    if (note) note.textContent = cards.length + ' projects across ' + cats.length + ' areas.';
   }
   const filters = $$('.filter');
   const empty = $('#grid-empty');

@@ -17,7 +17,7 @@
     let i = 0;
     text.split(/\s+/).forEach((word, wi, arr) => {
       const w = document.createElement('span');
-      w.className = 'w';
+      w.className = 'w' + (word.toLowerCase() === 'seleim' ? ' spaced' : '');
       for (const ch of word) {
         const span = document.createElement('span');
         span.className = 'ch';
@@ -29,6 +29,23 @@
       el.appendChild(w);
       if (wi < arr.length - 1) el.appendChild(document.createTextNode(' '));
     });
+  });
+
+  /* skills: turn each list into chips, with a pointer glow */
+  $$('.skill-card').forEach((card) => {
+    const dd = card.querySelector('dd');
+    const parts = dd.textContent.split(/,\s*(?![^()]*\))/).map((s) => s.trim()).filter(Boolean);
+    dd.textContent = '';
+    parts.forEach((p) => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = p; dd.appendChild(c); });
+    const cnt = card.querySelector('.skill-count');
+    if (cnt) cnt.textContent = parts.length + (parts.length === 1 ? ' item' : ' items');
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+    card.addEventListener('click', () => card.classList.toggle('is-lit'));
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('is-lit'); } });
   });
 
   /* alternate horizontal entry for project cards */

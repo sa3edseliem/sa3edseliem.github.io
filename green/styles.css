@@ -163,6 +163,10 @@ main, .foot { position: relative; z-index: 1; }
 .bar-nav a:hover, .bar-nav a.is-active { color: var(--ink); }
 .bar-nav a:hover::after, .bar-nav a.is-active::after { transform: scaleX(1); }
 
+/* mobile menu */
+.bar-menu { display: none; }
+.bar-sheet { display: none; }
+
 .bar-progress { height: 2px; background: transparent; }
 .bar-progress span {
     display: block;
@@ -652,6 +656,55 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 @media (max-width: 759px) {
     .bar-nav { display: none; }
     .btn-small { display: none; }
+    .bar-menu {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    .bar-menu span {
+        display: block;
+        height: 1.5px;
+        width: 100%;
+        border-radius: 2px;
+        background: var(--ink);
+        transition: transform 0.3s var(--ease), opacity 0.2s ease;
+    }
+    .bar-menu[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .bar-menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .bar-menu[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .bar-sheet.is-open {
+        display: flex;
+        flex-direction: column;
+        padding: 6px 14px 12px;
+        background: rgba(5, 8, 6, 0.97);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 24px 50px -30px rgba(0, 0, 0, 0.9);
+    }
+    .bar-sheet a {
+        display: flex;
+        align-items: center;
+        min-height: 52px;
+        padding: 0 10px;
+        font-size: 16px;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+    }
+    .bar-sheet a:last-child { border-bottom: 0; }
+    .bar-sheet a:active { background: rgba(109, 255, 178, 0.10); color: var(--teal); }
+    .bar-sheet .bar-sheet-cta { color: var(--teal); font-weight: 600; }
     .sec-note { margin-left: 0; flex-basis: 100%; }
     .hero-photo { justify-self: center; }
     .hero-photo figcaption { display: none; }

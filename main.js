@@ -473,4 +473,33 @@
       if (ring) ring.classList.add('no-photo');
     });
   }
+
+  /* mobile menu */
+  const menuBtn = $('.bar-menu');
+  const barSheet = $('#barSheet');
+  if (menuBtn && barSheet) {
+    const setSheet = (open) => {
+      barSheet.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSheet(!barSheet.classList.contains('is-open'));
+    });
+    barSheet.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setSheet(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!barSheet.classList.contains('is-open')) return;
+      if (e.target.closest('#barSheet') || e.target.closest('.bar-menu')) return;
+      setSheet(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setSheet(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 759) setSheet(false);
+    });
+  }
 })();

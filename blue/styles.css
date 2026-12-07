@@ -286,7 +286,7 @@ main, .foot { position: relative; z-index: 1; }
 .role span { color: var(--teal); }
 .intro {
     margin-top: 24px;
-    max-width: 58ch;
+    max-width: 62ch;
     color: #cbe6ff;
     font-size: 16px;
     line-height: 1.75;
@@ -1021,23 +1021,28 @@ html:not(.js) .reveal { opacity: 1; transform: none; clip-path: none; filter: no
 
 @media (min-width: 960px) {
     .hero-grid {
+        --lane: clamp(230px, 22vw, 300px);
+        --strip: calc(max(0px, (100vw - 1288px) / 2) + var(--lane) - 70px);
+        --head-w: clamp(300px, calc(var(--strip) * 1.92), 940px);
         position: relative;
-        grid-template-columns: minmax(0, 1fr) clamp(220px, 24vw, 360px);
-        column-gap: clamp(32px, 4vw, 64px);
+        max-width: 1240px;
+        grid-template-columns: minmax(0, 1fr) clamp(200px, 20vw, 280px);
+        column-gap: clamp(28px, 3vw, 48px);
         row-gap: 30px;
-        padding-left: clamp(240px, 24vw, 400px);
+        padding-left: var(--lane);
     }
     .hero-head {
         display: block;
         position: absolute;
-        left: -15vw;
+        left: calc(var(--lane) - 70px - 0.935 * var(--head-w));
         bottom: -30px;
-        width: clamp(320px, 36vw, 700px);
+        width: var(--head-w);
         z-index: 0;
         pointer-events: none;
         transform: rotate(-2.5deg);
         transform-origin: 60% 82%;
     }
+    .hero-text { max-width: 640px; }
     .hero-text, .hero-photo { position: relative; z-index: 1; }
 }
 
